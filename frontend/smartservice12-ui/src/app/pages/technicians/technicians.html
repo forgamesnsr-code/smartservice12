@@ -1,0 +1,50 @@
+<h2>Мастера</h2>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Добавить мастера</h5>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <div class="row g-2">
+      <div class="col-md-4">
+        <input class="form-control" placeholder="ФИО" [(ngModel)]="newTech.full_name">
+      </div>
+      <div class="col-md-4">
+        <input class="form-control" placeholder="Специализация" [(ngModel)]="newTech.specialization">
+      </div>
+      <div class="col-md-2">
+        <input class="form-control" placeholder="Телефон" [(ngModel)]="newTech.phone">
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary w-100" (click)="add()">Добавить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th><th>ФИО</th><th>Специализация</th><th>Телефон</th><th>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of technicians">
+          <td>{{ t.id }}</td>
+          <td>{{ t.full_name }}</td>
+          <td>{{ t.specialization || '—' }}</td>
+          <td>{{ t.phone || '—' }}</td>
+          <td>
+            <span class="badge" [ngClass]="t.is_active ? 'bg-success' : 'bg-secondary'">
+              {{ t.is_active ? 'Активен' : 'Неактивен' }}
+            </span>
+          </td>
+        </tr>
+        <tr *ngIf="technicians.length === 0">
+          <td colspan="5" class="text-center text-muted">Мастеров пока нет</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

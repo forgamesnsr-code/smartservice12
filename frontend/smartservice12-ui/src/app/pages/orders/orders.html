@@ -1,0 +1,96 @@
+<h2>Заказы</h2>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Новый заказ</h5>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+    <div class="row g-2 mb-2">
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="newOrder.customer_id">
+          <option [ngValue]="null" disabled>Клиент</option>
+          <option *ngFor="let c of customers" [ngValue]="c.id">{{ c.full_name }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="newOrder.device_id">
+          <option [ngValue]="null" disabled>Устройство</option>
+          <option *ngFor="let d of filteredDevices()" [ngValue]="d.id">
+            {{ d.device_type }} {{ d.brand }} {{ d.model }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="newOrder.technician_id">
+          <option [ngValue]="null">Мастер (не назначен)</option>
+          <option *ngFor="let t of technicians" [ngValue]="t.id">{{ t.full_name }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <input type="number" class="form-control" placeholder="Стоимость" [(ngModel)]="newOrder.price">
+      </div>
+    </div>
+
+    <div class="row g-2">
+      <div class="col-md-9">
+        <input class="form-control" placeholder="Описание неисправности" [(ngModel)]="newOrder.problem_description">
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-primary w-100" (click)="add()">Создать заказ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Клиент</th>
+          <th>Устройство</th>
+          <th>Неисправность</th>
+          <th>Мастер</th>
+          <th>Статус</th>
+          <th>Цена</th>
+          <th>Оплата</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of orders">
+          <td>{{ o.id }}</td>
+          <td>{{ o.customer_name }}</td>
+          <td>{{ o.device_label }}</td>
+          <td>{{ o.problem_description }}</td>
+          <td>
+            <select class="form-select form-select-sm"
+                    [ngModel]="o.technician_id"
+                    (ngModelChange)="assignTechnician(o, $event)">
+              <option [ngValue]="null">—</option>
+              <option *ngFor="let t of technicians" [ngValue]="t.id">{{ t.full_name }}</option>
+            </select>
+          </td>
+          <td>
+            <select class="form-select form-select-sm"
+                    [ngModel]="o.status"
+                    (ngModelChange)="updateStatus(o, $event)">
+              <option *ngFor="let s of statuses" [ngValue]="s.value">{{ s.label }}</option>
+            </select>
+          </td>
+          <td>{{ o.price }} ₽</td>
+          <td>
+            <button class="btn btn-sm"
+                    [ngClass]="o.is_paid ? 'btn-success' : 'btn-outline-secondary'"
+                    (click)="togglePaid(o)">
+              {{ o.is_paid ? 'Оплачено' : 'Не оплачено' }}
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="orders.length === 0">
+          <td colspan="8" class="text-center text-muted">Заказов пока нет</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

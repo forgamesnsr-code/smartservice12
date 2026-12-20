@@ -1,0 +1,22 @@
+<h2>Панель управления</h2>
+<div class="row mt-4">
+  <div class="col-md-3" *ngFor="let item of [
+    {label:'Всего заказов', value: stats.total_orders, color:'primary'},
+    {label:'В работе', value: stats.in_work, color:'warning'},
+    {label:'Готово', value: stats.ready, color:'success'},
+    {label:'Выдано', value: stats.issued, color:'info'}
+  ]">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">{{ item.label }}</h6>
+        <h2 [ngClass]="'text-' + item.color">{{ item.value }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h5>Выручка</h5>
+    <h3 class="text-success">{{ stats.revenue }} ₽</h3>
+  </div>
+</div>

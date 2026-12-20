@@ -1,0 +1,80 @@
+<h2>Оплаты</h2>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">Оплачено</h6>
+        <h3 class="text-success">{{ totalPaid() }} ₽</h3>
+        <small class="text-muted">Заказов: {{ paidOrders().length }}</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">Ожидает оплаты</h6>
+        <h3 class="text-danger">{{ totalUnpaid() }} ₽</h3>
+        <small class="text-muted">Заказов: {{ unpaidOrders().length }}</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Неоплаченные заказы</h5>
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th><th>Клиент</th><th>Устройство</th><th>Статус</th><th>Цена</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of unpaidOrders()">
+          <td>{{ o.id }}</td>
+          <td>{{ o.customer_name }}</td>
+          <td>{{ o.device_label }}</td>
+          <td>{{ o.status }}</td>
+          <td>{{ o.price }} ₽</td>
+          <td>
+            <button class="btn btn-sm btn-success" (click)="togglePaid(o)">Принять оплату</button>
+          </td>
+        </tr>
+        <tr *ngIf="unpaidOrders().length === 0">
+          <td colspan="6" class="text-center text-muted">Нет неоплаченных заказов</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5>Оплаченные заказы</h5>
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>ID</th><th>Клиент</th><th>Устройство</th><th>Статус</th><th>Цена</th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of paidOrders()">
+          <td>{{ o.id }}</td>
+          <td>{{ o.customer_name }}</td>
+          <td>{{ o.device_label }}</td>
+          <td>{{ o.status }}</td>
+          <td>{{ o.price }} ₽</td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary" (click)="togglePaid(o)">Отменить оплату</button>
+          </td>
+        </tr>
+        <tr *ngIf="paidOrders().length === 0">
+          <td colspan="6" class="text-center text-muted">Нет оплаченных заказов</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<h2>Отчёты</h2>
+
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Сводка по статусам</h5>
+    <table class="table table-striped">
+      <thead>
+        <tr><th>Статус</th><th>Количество</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Новый</td><td>{{ countByStatus('new') }}</td></tr>
+        <tr><td>Диагностика</td><td>{{ countByStatus('diagnostics') }}</td></tr>
+        <tr><td>В ремонте</td><td>{{ countByStatus('in_progress') }}</td></tr>
+        <tr><td>Готов</td><td>{{ countByStatus('ready') }}</td></tr>
+        <tr><td>Выдан</td><td>{{ countByStatus('issued') }}</td></tr>
+        <tr><td>Отменён</td><td>{{ countByStatus('cancelled') }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">Всего заказов</h6>
+        <h2>{{ totalOrders() }}</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="text-muted">Выручка (оплачено)</h6>
+        <h2 class="text-success">{{ totalRevenue() }} ₽</h2>
+      </div>
+    </div>
+  </div>
+</div>

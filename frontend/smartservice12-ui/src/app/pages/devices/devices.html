@@ -1,0 +1,65 @@
+<h2>Устройства</h2>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Принять устройство</h5>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <div class="row g-2">
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="newDevice.customer_id">
+          <option [ngValue]="null" disabled>Клиент</option>
+          <option *ngFor="let c of customers" [ngValue]="c.id">{{ c.full_name }} ({{ c.phone }})</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" [(ngModel)]="newDevice.device_type">
+          <option>Смартфон</option>
+          <option>Ноутбук</option>
+          <option>Планшет</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <input class="form-control" placeholder="Бренд" [(ngModel)]="newDevice.brand">
+      </div>
+      <div class="col-md-2">
+        <input class="form-control" placeholder="Модель" [(ngModel)]="newDevice.model">
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" placeholder="IMEI / Серийный номер" [(ngModel)]="newDevice.serial_number">
+      </div>
+      <div class="col-md-9">
+        <input class="form-control" placeholder="Внешнее состояние при приёме" [(ngModel)]="newDevice.condition">
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-primary w-100" (click)="add()">Принять</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th><th>Клиент</th><th>Тип</th><th>Бренд</th><th>Модель</th><th>IMEI/Серийник</th><th>Состояние</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of devices">
+          <td>{{ d.id }}</td>
+          <td>{{ d.customer_name }}</td>
+          <td>{{ d.device_type }}</td>
+          <td>{{ d.brand || '—' }}</td>
+          <td>{{ d.model || '—' }}</td>
+          <td>{{ d.serial_number || '—' }}</td>
+          <td>{{ d.condition || '—' }}</td>
+        </tr>
+        <tr *ngIf="devices.length === 0">
+          <td colspan="7" class="text-center text-muted">Устройств пока нет</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<h2>Клиенты</h2>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Добавить клиента</h5>
+    <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <div class="row g-2">
+      <div class="col-md-4">
+        <input class="form-control" placeholder="ФИО" [(ngModel)]="newCustomer.full_name">
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" placeholder="Телефон" [(ngModel)]="newCustomer.phone">
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" placeholder="Email" [(ngModel)]="newCustomer.email">
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary w-100" (click)="add()">Добавить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th><th>ФИО</th><th>Телефон</th><th>Email</th><th>Дата регистрации</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of customers">
+          <td>{{ c.id }}</td>
+          <td>{{ c.full_name }}</td>
+          <td>{{ c.phone }}</td>
+          <td>{{ c.email || '—' }}</td>
+          <td>{{ c.created_at | date:'dd.MM.yyyy HH:mm' }}</td>
+        </tr>
+        <tr *ngIf="customers.length === 0">
+          <td colspan="5" class="text-center text-muted">Клиентов пока нет</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
