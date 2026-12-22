@@ -1,21 +1,26 @@
-<div class="d-flex">
-  <nav class="bg-dark text-white p-3" style="width: 240px; min-height: 100vh;">
-    <h4 class="mb-4">SmartService 12</h4>
-    <ul class="nav flex-column">
-      <li class="nav-item"><a class="nav-link text-white" routerLink="/dashboard"><i class="bi bi-speedometer2"></i> Панель управления</a></li>
-      <li class="nav-item"><a class="nav-link text-white" routerLink="/orders"><i class="bi bi-clipboard-check"></i> Заказы</a></li>
-      <li class="nav-item"><a class="nav-link text-white" routerLink="/customers"><i class="bi bi-people"></i> Клиенты</a></li>
-      <li class="nav-item"><a class="nav-link text-white" routerLink="/devices"><i class="bi bi-phone"></i> Устройства</a></li>
-      <li class="nav-item"><a class="nav-link text-white" routerLink="/technicians"><i class="bi bi-tools"></i> Мастера</a></li>
-      <li class="nav-item"><a class="nav-link text-white" routerLink="/payments"><i class="bi bi-credit-card"></i> Оплаты</a></li>
-      <li class="nav-item"><a class="nav-link text-white" routerLink="/reports"><i class="bi bi-bar-chart"></i> Отчёты</a></li>
-    </ul>
-    <hr>
-    <button class="btn btn-outline-light w-100" (click)="logout()">
-      <i class="bi bi-box-arrow-right"></i> Выход
-    </button>
-  </nav>
-  <div class="flex-grow-1 p-4">
+<div class="layout-wrapper">
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <span class="brand-icon">🛠️</span>
+        <span>SmartService 12</span>
+      </div>
+
+      <nav class="nav-list">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">📊 Панель управления</a>
+        <a routerLink="/orders" routerLinkActive="active" class="nav-item">📋 Заказы</a>
+        <a routerLink="/customers" routerLinkActive="active" class="nav-item">👥 Клиенты</a>
+        <a routerLink="/devices" routerLinkActive="active" class="nav-item">📱 Устройства</a>
+        <a routerLink="/technicians" routerLinkActive="active" class="nav-item">🛠️ Мастера</a>
+        <a routerLink="/payments" routerLinkActive="active" class="nav-item">💳 Оплаты</a>
+        <a routerLink="/reports" routerLinkActive="active" class="nav-item">📈 Отчёты</a>
+      </nav>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">🚪 Выход</button>
+  </aside>
+
+  <main class="main-content">
     <router-outlet></router-outlet>
-  </div>
+  </main>
 </div>
